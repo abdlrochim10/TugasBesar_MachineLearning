@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi Pembatalan Reservasi Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">MACHINE LEARNING • RANDOM FOREST</p>
+      <h1>Prediksi Pembatalan Reservasi Hotel</h1>
+      <p class="subtitle">Masukkan data reservasi untuk memperkirakan kemungkinan pelanggan membatalkan pemesanan.</p>
+    </header>
+
+    {% if error %}
+      <div class="alert error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" class="panel">
+      <h2>Data Reservasi</h2>
+      <div class="grid">
+        <label>Lama waktu sebelum kedatangan (hari)
+          <input type="number" min="0" name="lead_time" value="{{ form_data.lead_time }}" required>
+        </label>
+        <label>Jumlah orang dewasa
+          <input type="number" min="0" name="adults" value="{{ form_data.adults }}" required>
+        </label>
+        <label>Jumlah anak-anak
+          <input type="number" min="0" step="0.1" name="children" value="{{ form_data.children }}" required>
+        </label>
+        <label>Jenis makanan
+          <select name="meal">
+            {% for item in options.meal %}
+              <option value="{{ item }}" {% if form_data.meal == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Segmen pasar
+          <select name="market_segment">
+            {% for item in options.market_segment %}
+              <option value="{{ item }}" {% if form_data.market_segment == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Jenis deposit
+          <select name="deposit_type">
+            {% for item in options.deposit_type %}
+              <option value="{{ item }}" {% if form_data.deposit_type == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Jenis pelanggan
+          <select name="customer_type">
+            {% for item in options.customer_type %}
+              <option value="{{ item }}" {% if form_data.customer_type == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Riwayat pembatalan sebelumnya
+          <input type="number" min="0" name="previous_cancellations" value="{{ form_data.previous_cancellations }}" required>
+        </label>
+        <label>Jumlah perubahan reservasi
+          <input type="number" min="0" name="booking_changes" value="{{ form_data.booking_changes }}" required>
+        </label>
+        <label>Jumlah permintaan khusus
+          <input type="number" min="0" name="total_of_special_requests" value="{{ form_data.total_of_special_requests }}" required>
+        </label>
+      </div>
+      <button type="submit">Prediksi Reservasi</button>
+    </form>
+
+    {% if result %}
+      <section class="result {% if result.is_cancel == 1 %}warning{% else %}success{% endif %}">
+        <p class="eyebrow">HASIL PREDIKSI MODEL</p>
+        <h2>{{ result.label }}</h2>
+        <p>Perkiraan probabilitas pembatalan: <strong>{{ result.cancel_probability }}%</strong></p>
+        <small>Hasil ini merupakan perkiraan model, bukan kepastian bahwa pelanggan akan membatalkan reservasi.</small>
+      </section>
+    {% endif %}
+    <footer>Proyek pembelajaran Machine Learning • Hotel Booking Cancellation</footer>
+  </main>
+</body>
+</html>
