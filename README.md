@@ -1,8 +1,8 @@
 # TugasBesar_MachineLearning ABDUL ROCHIM
 
-# Aplikasi Prediksi Pembatalan Reservasi Hotel
+Aplikasi Prediksi Pembatalan Reservasi Hotel :
 
-## Teknologi
+Teknologi
 - Python + Flask untuk backend
 - HTML, CSS untuk frontend
 - Random Forest Classifier untuk model
